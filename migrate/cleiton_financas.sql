@@ -1,67 +1,36 @@
 CREATE DATABASE if NOT exists db_cleiton_financas;
 USE db_cleiton_financas;
 
-CREATE TABLE if NOT exists tb_alunos (
- cpf VARCHAR(11) PRIMARY KEY,
- nome_aluno VARCHAR(100) NOT NULL
+CREATE TABLE if NOT exists tb_usuarios (
+ login VARCHAR(50) NOT NULL,
+ senha VARCHAR(200)
 );
 
+ALTER TABLE tb_usuarios ADD CONSTRAINT PK_tb_usuarios PRIMARY KEY (login);
 
 
-
-CREATE TABLE if NOT exists tb_bonus (
- categoria VARCHAR(10) PRIMARY KEY ,
- valor DECIMAL(3,2) NOT NULL,
- descricao VARCHAR(10) NOT NULL
+CREATE TABLE if NOT exists tb_categorias (
+ id_categoria SMALLINT NOT NULL,
+ nome_categoria VARCHAR(50),
+ login VARCHAR(50)
 );
 
+ALTER TABLE tb_categorias ADD CONSTRAINT PK_tb_categorias PRIMARY KEY (id_categoria);
 
-CREATE TABLE if NOT exists tb_professores (
- id_professor INT PRIMARY KEY AUTO_INCREMENT,
- nome_professor VARCHAR(10) NOT NULL,
- categoria VARCHAR(10) NOT NULL,
- FOREIGN KEY (categoria) REFERENCES tb_bonus (categoria)
+
+CREATE TABLE if NOT exists tb_despesas (
+ id_despesa SMALLINT NOT NULL,
+ valor DECIMAL(7,2),
+ dt_cadastro DATE,
+ id_categoria SMALLINT,
+ login VARCHAR(50)
 );
 
-
-CREATE TABLE if NOT exists tb_enderecos (
- cod_endereco INT PRIMARY KEY AUTO_INCREMENT,
- rua VARCHAR(100) NOT NULL,
- numero VARCHAR(10) NOT NULL,
- bairro VARCHAR(100) NOT NULL,
- cidade VARCHAR(100) NOT NULL,
- estado VARCHAR(2) NOT NULL,
- cpf VARCHAR(11) NOT NULL
-);
+ALTER TABLE tb_despesas ADD CONSTRAINT PK_tb_despesas PRIMARY KEY (id_despesa);
 
 
-
-CREATE TABLE if NOT exists tb_telefones (
- numero VARCHAR(15) PRIMARY KEY,
- tipo VARCHAR(50) NOT NULL,
- cpf VARCHAR(11) NOT NULL,
- FOREIGN KEY (cpf) REFERENCES tb_alunos (cpf)
-);
+ALTER TABLE tb_categorias ADD CONSTRAINT FK_tb_categorias_0 FOREIGN KEY (login) REFERENCES tb_usuarios (login);
 
 
-
-
-CREATE TABLE if NOT exists tb_cursos (
- id_curso INT PRIMARY KEY,
- titulo VARCHAR(10) NOT NULL,
- id_professor INT NOT NULL,
- FOREIGN KEY (id_professor) REFERENCES tb_professores (id_professor)
-);
-
-
-
-
-CREATE TABLE if NOT exists tb_matriculas (
- id_matricula INT PRIMARY KEY,
- data_matricula DATE NOT NULL,
- preco DECIMAL(7,2) NOT NULL,
- cpf VARCHAR(11) NOT NULL,
- id_curso INT NOT NULL,
- FOREIGN KEY (id_curso) REFERENCES tb_cursos (id_curso),
- FOREIGN KEY (cpf) REFERENCES tb_alunos (cpf)
-);
+ALTER TABLE tb_despesas ADD CONSTRAINT FK_tb_despesas_0 FOREIGN KEY (id_categoria) REFERENCES tb_categorias (id_categoria);
+ALTER TABLE tb_despesas ADD CONSTRAINT FK_tb_despesas_1 FOREIGN KEY (login) REFERENCES tb_usuarios (login);
