@@ -32,17 +32,18 @@ class Usuario:
 
         if conexao == None:
             print(f"Erro ao verificar!")
-            return {}
+            return None
 
         try:
             cursor.execute("""
-                            SELECT * FROM tb_usuarios
+                            SELECT id_login, senha FROM tb_usuarios
                             WHERE id_login = %s
                             AND senha = %s
                             """,[id_login, senha])
             
-            cursor.fetchone()
+            resultado = cursor.fetchone()
+            conexao.close()
 
-            return True
+            return resultado
         except Exception as erro:
             print(f"")

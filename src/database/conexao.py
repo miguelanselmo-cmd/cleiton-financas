@@ -12,7 +12,7 @@ class Conexao:
                                             port=3306,
                                             user="root",
                                             password="root",
-                                            database="db_cleiton_financas")
+                                            database="cleiton_financas")
             cursor= conexao.cursor()
 
             return conexao, cursor
