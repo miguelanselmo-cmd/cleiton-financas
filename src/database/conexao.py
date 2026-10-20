@@ -12,8 +12,8 @@ class Conexao:
                                             port=3306,
                                             user="root",
                                             password="root",
-                                            database="db_cleiton_financas")
-            cursor= conexao.cursor()
+                                            database="cleiton_financas")
+            cursor= conexao.cursor(dictionary=True)
 
             return conexao, cursor
         except Exception as erro:
