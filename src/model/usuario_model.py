@@ -46,4 +46,4 @@ class Usuario:
 
             return resultado
         except Exception as erro:
-            print(f"")
+            print(f"ERRO: {erro}")
