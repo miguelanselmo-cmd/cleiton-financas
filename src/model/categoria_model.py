@@ -26,3 +26,23 @@ class Categoria:
             except Exception as erro:
                 print(f"ERRO AO ADICIONAR: {erro}")
                 return None
+
+
+    @staticmethod
+    def excluir(id_categoria:int) ->bool:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            print("Erro ao conectar")
+
+        try:  
+            cursor.execute("""
+                            DELETE FROM tb_categorias
+                            WHERE id_categoria = %s;                    
+                            """,
+                            [id_categoria])
+            conexao.commit()
+            conexao.close()
+            return True
+        except Exception as erro:
+            print(f"Erro ao excluit: {erro}")
+            return False
