@@ -36,8 +36,8 @@ class Categoria:
 
         try:  
             cursor.execute("""
-                            DELETE FROM tb_categorias
-                            WHERE id_categoria = %s;                    
+                            DELETE FROM tb_despesas
+                            WHERE id_despesa = %s;                    
                             """,
                             [id_despesa])
             conexao.commit()
