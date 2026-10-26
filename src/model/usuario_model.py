@@ -5,7 +5,7 @@ class Usuario:
         pass
 
     @staticmethod
-    def cadastrar(id_login:str, senha:str) -> bool:
+    def cadastrar(login:str, senha:str) -> bool:
         conexao, cursor = Conexao().conectar()
         
         if conexao == None:
@@ -14,10 +14,10 @@ class Usuario:
 
         try:
             cursor.execute("""
-                        INSERT INTO tb_usuarios(id_login, senha)
+                        INSERT INTO tb_usuarios(login, senha)
                         VALUES (%s, %s)
                         """,
-                        [id_login,senha])
+                        [login,senha])
             conexao.commit()
             conexao.close()
 
@@ -27,7 +27,7 @@ class Usuario:
             return False
 
     @staticmethod
-    def verificar(id_login:str, senha:str) -> dict:
+    def verificar(login:str, senha:str) -> dict:
         conexao, cursor = Conexao().conectar()
 
         if conexao == None:
@@ -37,9 +37,9 @@ class Usuario:
         try:
             cursor.execute("""
                             SELECT id_login, senha FROM tb_usuarios
-                            WHERE id_login = %s
+                            WHERE login = %s
                             AND senha = %s
-                            """,[id_login, senha])
+                            """,[login, senha])
             
             resultado = cursor.fetchone()
             conexao.close()
