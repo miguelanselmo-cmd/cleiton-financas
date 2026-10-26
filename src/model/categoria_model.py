@@ -29,7 +29,7 @@ class Categoria:
 
 
     @staticmethod
-    def excluir(id_categoria:int) ->bool:
+    def excluir(id_categoria:int) -> bool:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("Erro ao conectar")
@@ -44,5 +44,25 @@ class Categoria:
             conexao.close()
             return True
         except Exception as erro:
-            print(f"Erro ao excluit: {erro}")
+            print(f"Erro ao excluir: {erro}")
             return False
+
+    @staticmethod
+    def pegar(login:str) -> list:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            print("Erro ao conectar")
+            return None
+
+        try:
+            cursor.execute("""
+                            SELECT id_categoria, login, tipo FROM tb_categorias
+                            WHERE login = %s;
+                            """,
+                            [login])
+            pegador = cursor.fetchall()
+            conexao.close()
+            return pegador
+        except Exception as erro:
+            print(f"Erro ao recuperar dados: {erro}")
+            return None
