@@ -1,4 +1,4 @@
-from src.model.categoria_model import Categoria
+from src.model.despesas_model import Despesa
 
-login=Categoria().pegar("godofredo")
+login=Despesa().pegar("Canadá")
 print(login)
