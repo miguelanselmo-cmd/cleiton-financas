@@ -89,12 +89,12 @@ class Categoria:
             return None
 
     @staticmethod
-    def alterar(id_despesa:int, login:str, id_categoria:int, data:str, hora:int, descricao:str, valor:int) -> int:
+    def alterar(id_despesa:int, login:str, id_categoria:int, data:str, hora:int, descricao:str, valor:int) -> bool:
             conexao, cursor = Conexao().conectar()
                 
             if not conexao:
-                print("Erro ao tentar conectar na tb_despesas!")
-                return None
+                print("Erro ao tentar alterar algo na tb_despesas!")
+                return False
         
             try:
                 cursor.execute("""
@@ -106,12 +106,11 @@ class Categoria:
                                 hora = %s
                                 WHERE id_despesa = %s AND login = %s
                                 """,
-                                [id_categoria,login, data, hora, descricao, valor])
-                id_despesa=cursor.lastrowid
+                                [id_categoria,descricao, valor, data, hora, id_despesa, login])
                 conexao.commit()
                 conexao.close()
         
-                return id_despesa
+                return True
             except Exception as erro:
-                print(f"ERRO AO ADICIONAR: {erro}")
-                return None
+                print(f"ERRO AO ALTERAR: {erro}")
+                return False
