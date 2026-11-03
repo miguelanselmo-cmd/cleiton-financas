@@ -8,7 +8,7 @@ class Categoria:
     def adicionar(login:str, id_categoria:int, data:str, hora:int, descricao:str, valor:int) -> int:
             conexao, cursor = Conexao().conectar()
             
-            if conexao == None:
+            if not conexao:
                 print("Erro ao tentar conectar na tb_despesas!")
                 return None
     
@@ -18,11 +18,11 @@ class Categoria:
                             VALUES (%s, %s,%s, %s, %s, %s);
                             """,
                             [id_categoria,login, data, hora, descricao, valor])
-                id_categoria=cursor.lastrowid
+                id_despesa=cursor.lastrowid
                 conexao.commit()
                 conexao.close()
     
-                return id_categoria
+                return id_despesa
             except Exception as erro:
                 print(f"ERRO AO ADICIONAR: {erro}")
                 return None
@@ -60,6 +60,27 @@ class Categoria:
                             WHERE login = %s;
                             """,
                             [login])
+            pegador = cursor.fetchall()
+            conexao.close()
+            return pegador
+        except Exception as erro:
+            print(f"Erro ao recuperar dados: {erro}")
+            return None
+
+    @staticmethod
+    def pegar_por_categoria(login:str, id_categoria:str) -> list:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            print("Erro ao conectar")
+            return None
+    
+        try:
+            cursor.execute("""
+                                SELECT id_despesa, id_categoria, login FROM tb_despesas
+                                WHERE login = %s
+                                AND id_categoria = %s;
+                                """,
+                                [login, id_categoria])
             pegador = cursor.fetchall()
             conexao.close()
             return pegador
