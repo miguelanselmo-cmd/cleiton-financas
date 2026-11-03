@@ -87,3 +87,31 @@ class Categoria:
         except Exception as erro:
             print(f"Erro ao recuperar dados: {erro}")
             return None
+
+    @staticmethod
+    def alterar(id_despesa:int, login:str, id_categoria:int, data:str, hora:int, descricao:str, valor:int) -> int:
+            conexao, cursor = Conexao().conectar()
+                
+            if not conexao:
+                print("Erro ao tentar conectar na tb_despesas!")
+                return None
+        
+            try:
+                cursor.execute("""
+                                UPDATE tb_despesas SET 
+                                id_categoria = %s,
+                                descricao = %s,
+                                valor = %s,
+                                data = %s,
+                                hora = %s
+                                WHERE id_despesa = %s AND login = %s
+                                """,
+                                [id_categoria,login, data, hora, descricao, valor])
+                id_despesa=cursor.lastrowid
+                conexao.commit()
+                conexao.close()
+        
+                return id_despesa
+            except Exception as erro:
+                print(f"ERRO AO ADICIONAR: {erro}")
+                return None
