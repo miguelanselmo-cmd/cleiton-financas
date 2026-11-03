@@ -1,6 +1,6 @@
 from src.database.conexao import Conexao
 
-class Categoria:
+class Despesa:
     def __init__(self):
         pass
 
@@ -56,7 +56,7 @@ class Categoria:
 
         try:
             cursor.execute("""
-                            SELECT id_despesa, id_categoria, login FROM tb_despesas
+                            SELECT * FROM tb_despesas
                             WHERE login = %s;
                             """,
                             [login])
