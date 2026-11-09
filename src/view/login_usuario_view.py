@@ -47,7 +47,7 @@ class LoginUsuarioView(ft.View):
                         btn_logar,
                         btn_cadastrar]
 
-    def verificar(self):
+    async def verificar(self):
             usuario = self.campo_usuario.value
             senha = self.campo_senha.value
         
@@ -60,6 +60,8 @@ class LoginUsuarioView(ft.View):
             if resultado:
                 self.page.show_dialog(ft.SnackBar(content="Sucesso ao LOGAR!",
                                                       bgcolor="#12a102"))
+                await self.ir_para_categoria()
+                
             else:
                 self.page.show_dialog(ft.SnackBar(content="Erro ao logar. Tente cadastrar um novo usuário!",
                                                                   bgcolor="#a10202"))
