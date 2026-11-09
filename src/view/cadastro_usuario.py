@@ -8,6 +8,8 @@ class CadastroUsuarioView(ft.View):
 
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+
+        self.route= "/cadastro"
         
         pg.window.width = 800
         pg.window.height = 550
@@ -30,11 +32,11 @@ class CadastroUsuarioView(ft.View):
                                    border_width=3)
         btn_cadastrar=ft.Button(content="CADASTRAR",
                                 width=280,
-                                color="#984ae2",
+                                color="#2995d4",
                                 on_click=self.cadastrar)
         btn_voltar = ft.Button(content="VOLTE PARA O LOGIN",
                                width=280,
-                               color="#984ae2")
+                               color="#2995d4")
 
         
         self.controls = [title,
@@ -47,6 +49,22 @@ class CadastroUsuarioView(ft.View):
     def cadastrar(self):
         usuario = self.campo_usuario.value
         senha = self.campo_senha.value
+
+        if usuario == "" or senha == "":
+            self.page.show_dialog(ft.SnackBar(content="Preencha os campos para continuar!",
+                                                                      bgcolor="#dfaccb"))
+            return
+
+        resultado = Usuario().cadastrar(usuario,senha)
+        if resultado == True:
+            self.page.show_dialog(ft.SnackBar(content="Cadastro efetuado com sucesso!",
+                                              bgcolor="#12a102"))
+        else:
+            self.page.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Entre em contato com o administrador!",
+                                                          bgcolor="#a10202"))
+
+
+    def ir_para_login():
 
         Usuario().cadastrar(usuario,senha)
         

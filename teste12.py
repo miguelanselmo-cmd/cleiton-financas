@@ -5,7 +5,7 @@ def main(page: ft.Page):
     page.title = "Criar Nova Conta"
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
-    page.bgcolor = ft.colors.WHITE  # Fundo claro como na imagem
+    page.bgcolor = ft.colors.WHITE
 
     # Estilização dos campos de texto (Input)
     user_input = ft.TextField(
@@ -46,10 +46,10 @@ def main(page: ft.Page):
                 size=16, 
                 color=ft.colors.BLACK87
             ),
-            ft.Container(height=10), # Espaçador
+            ft.Container(height=10), 
             user_input,
             password_input,
-            ft.Container(height=10), # Espaçador
+            ft.Container(height=10), 
             ft.TextButton(
                 text="Cadastrar",
                 style=ft.ButtonStyle(color=ft.colors.BLUE_700),
