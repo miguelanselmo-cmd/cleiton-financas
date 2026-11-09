@@ -36,7 +36,8 @@ class CadastroUsuarioView(ft.View):
                                 on_click=self.cadastrar)
         btn_voltar = ft.Button(content="VOLTE PARA O LOGIN",
                                width=280,
-                               color="#2995d4")
+                               color="#2995d4",
+                               on_click=self.ir_para_login)
 
         
         self.controls = [title,
@@ -63,8 +64,11 @@ class CadastroUsuarioView(ft.View):
             self.page.show_dialog(ft.SnackBar(content="Erro ao cadastrar. Entre em contato com o administrador!",
                                                           bgcolor="#a10202"))
 
-
-    def ir_para_login():
-
         Usuario().cadastrar(usuario,senha)
+
+
+    async def ir_para_login(self):
+        await self.page.push_route("/login")
+
+        
         
