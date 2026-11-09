@@ -70,4 +70,7 @@ class LoginUsuarioView(ft.View):
     async def ir_para_cadastrar(self):
         await self.page.push_route("/cadastro")
 
+    async def ir_para_categoria(self):
+         await self.page.push_route("/categoria")
+
         
