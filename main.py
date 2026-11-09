@@ -19,6 +19,6 @@ def main(pg:ft.Page):
     pg.on_route_change = roteamento
     roteamento()
 
-    pg.views.append(tela_cadastro)
+    pg.views.append(tela_login)
     
 ft.run(main)

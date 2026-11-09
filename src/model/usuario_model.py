@@ -36,7 +36,7 @@ class Usuario:
 
         try:
             cursor.execute("""
-                            SELECT id_login, senha FROM tb_usuarios
+                            SELECT login, senha FROM tb_usuarios
                             WHERE login = %s
                             AND senha = %s
                             """,[login, senha])
