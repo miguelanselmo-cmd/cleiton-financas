@@ -42,6 +42,7 @@ def main(pg:ft.Page):
             
         elif pg.route =="/principal":
             tela_principal = PrincipalView(pg)
+            tela_principal.navigation_bar = barra_navegacao
             pg.views.append(tela_principal)
 
         pg.update()

@@ -1,5 +1,6 @@
 import flet as ft
 from src.model.usuario_model import Usuario
+from src.model.categoria_model import Categoria
 
 
 
@@ -17,84 +18,39 @@ class CategoriaView(ft.View):
         pg.window.height = 550
         pg.title = "Tela de categorias"
 
+        lista_incluir = []
+
         title = ft.Text(
-            value="Escolha uma categoria",
+            value="Cadastrar Categoria",
             size=25,
-            color="#2995d4"
-        )
+            color="#2995d4")
 
-        subtitulo = ft.Text(
-            value="Selecione uma das opções abaixo:",
-            size=15,
-            color="#a6b0b2"
-        )
+        escolher_categoria = ft.TextField(label="Nome da Categoria",
+                                          color="#2995d4")
 
-        self.categoria_selecionada = None
+        btn_salvar = ft.Button(content="Salvar")
 
-        btn_categoria1 = ft.Button(
-            content="Transporte",
-            width=300,
-            color="#2995d4",
-            on_click=lambda e: self.selecionar_categoria("Transporte")
-        )
+        linha_cavar = ft.Row(controls=[escolher_categoria,btn_salvar],
+                             alignment="center")
 
-        btn_categoria2 = ft.Button(
-            content="Alimentação",
-            width=300,
-            color="#2995d4",
-            on_click=lambda e: self.selecionar_categoria("Alimentação")
-        )
+        sub_frase = ft.Text(value="Categorias Existentes")
 
-        btn_categoria3 = ft.Button(
-            content="Lazer",
-            width=300,
-            color="#2995d4",
-            on_click=lambda e: self.selecionar_categoria("Lazer")
-        )
+        
+        self.controls = [title,
+                         linha_cavar,
+                         sub_frase]
 
-        btn_categoria4 = ft.Button(
-            content="Saúde",
-            width=300,
-            color="#2995d4",
-            on_click=lambda e: self.selecionar_categoria("Saúde")
-        )
+    def adicionar(self):
+        cod_categoria = Categoria.adicionar(self.escolher_categoria.value)
 
-        btn_despesas = ft.Button(
-            content="Despesas",
-            width=300,
-            color="#ffffff",
-            bgcolor="#2995d4",
-            on_click=self.ir_para_despesa
-        )
-
-        self.controls = [
-            title,
-            subtitulo,
-            btn_categoria1,
-            btn_categoria2,
-            btn_categoria3,
-            btn_categoria4,
-            btn_despesas
-        ]
-
-    def selecionar_categoria(self, categoria):
-        self.categoria_selecionada = categoria
-
-        self.page.show_dialog(
-            ft.SnackBar(
-                content=f"{categoria} selecionada!",
-                bgcolor="#12a102"
-            )
-        )
-
-    async def ir_para_despesa(self, e):
-        if self.categoria_selecionada is None:
-            self.page.show_dialog(
-                ft.SnackBar(
-                    content="Selecione uma categoria para continuar!",
-                    bgcolor="#dfaccb"
+        def ir_para_despesa(self):
+            if self.categoria_selecionada is None:
+                self.page.show_dialog(
+                    ft.SnackBar(
+                        content="Selecione uma categoria para continuar!",
+                        bgcolor="#dfaccb"
+                    )
                 )
-            )
-            return
+                return
 
-        await self.page.push_route("/despesas")
+            self.page.navigate("/despesas")
