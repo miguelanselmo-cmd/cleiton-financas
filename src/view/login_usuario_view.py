@@ -41,10 +41,6 @@ class LoginUsuarioView(ft.View):
                                                 mouse_cursor=ft.MouseCursor.CLICK,
                                                 on_tap=self.ir_para_cadastrar)
 
-
-
-        
-
         linha_cadastrar=ft.Row(
              controls=[pergunta,
                        btn_cadastrar],
@@ -69,7 +65,9 @@ class LoginUsuarioView(ft.View):
             if resultado:
                 self.page.show_dialog(ft.SnackBar(content="Sucesso ao LOGAR!",
                                                       bgcolor="#12a102"))
-                await self.ir_para_categoria()
+                self.page.session.store.set("usuario_logado",resultado.get("login"))
+
+                self.page.navigate("/principal")                
                 
             else:
                 self.page.show_dialog(ft.SnackBar(content="Erro ao logar. Tente cadastrar um novo usuário!",

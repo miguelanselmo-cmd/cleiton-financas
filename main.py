@@ -3,6 +3,7 @@ from src.view.cadastro_usuario import CadastroUsuarioView
 from src.view.login_usuario_view import LoginUsuarioView
 from src.view.categoria_view import CategoriaView
 from src.view.despesas_view import DespesasView
+from src.view.principal_view import PrincipalView
 
 def main(pg:ft.Page):
 
@@ -19,32 +20,35 @@ def main(pg:ft.Page):
                                        ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair")],
                                        on_change=navegacao)
 
-
-
-    tela_cadastro = CadastroUsuarioView(pg)
-    tela_login = LoginUsuarioView(pg)
-    tela_categoria = CategoriaView(pg)
-    tela_categoria.navigation_bar = barra_navegacao
-    tela_despesas = DespesasView(pg)
-    tela_despesas.navigation_bar = barra_navegacao
-    
-
     def roteamento(e=None):
         pg.views.clear()
         if pg.route == "/cadastro":
+            tela_cadastro = CadastroUsuarioView(pg)
             pg.views.append(tela_cadastro)
+
         elif pg.route == "/login":
+            tela_login = LoginUsuarioView(pg)
             pg.views.append(tela_login)
+
         elif pg.route =="/categoria":
+            tela_categoria = CategoriaView(pg)
+            tela_categoria.navigation_bar = barra_navegacao
             pg.views.append(tela_categoria)
+
         elif pg.route =="/despesas":
-             pg.views.append(tela_despesas)
+            tela_despesas = DespesasView(pg)
+            tela_despesas.navigation_bar = barra_navegacao
+            pg.views.append(tela_despesas)
+            
+        elif pg.route =="/principal":
+            tela_principal = PrincipalView(pg)
+            pg.views.append(tela_principal)
 
         pg.update()
 
     pg.on_route_change = roteamento
     roteamento()
 
-    pg.views.append(tela_login)
+    pg.navigate("/login")
     
 ft.run(main)
