@@ -1,5 +1,6 @@
-
 import flet as ft
+from src.model.usuario_model import Usuario
+
 
 
 class CategoriaView(ft.View):
@@ -57,12 +58,12 @@ class CategoriaView(ft.View):
             on_click=lambda e: self.selecionar_categoria("Saúde")
         )
 
-        btn_continuar = ft.Button(
-            content="CONTINUAR",
+        btn_despesas = ft.Button(
+            content="Despesas",
             width=300,
             color="#ffffff",
             bgcolor="#2995d4",
-            on_click=self.continuar
+            on_click=self.ir_para_despesa
         )
 
         self.controls = [
@@ -72,7 +73,7 @@ class CategoriaView(ft.View):
             btn_categoria2,
             btn_categoria3,
             btn_categoria4,
-            btn_continuar
+            btn_despesas
         ]
 
     def selecionar_categoria(self, categoria):
@@ -85,7 +86,7 @@ class CategoriaView(ft.View):
             )
         )
 
-    async def continuar(self, e):
+    async def ir_para_despesa(self, e):
         if self.categoria_selecionada is None:
             self.page.show_dialog(
                 ft.SnackBar(
@@ -95,4 +96,4 @@ class CategoriaView(ft.View):
             )
             return
 
-        await self.page.push_route("/principal")
+        await self.page.push_route("/despesas")
