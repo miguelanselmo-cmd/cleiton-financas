@@ -3,6 +3,7 @@ from src.model.usuario_model import Usuario
 
 
 
+
 class CategoriaView(ft.View):
     def __init__(self, pg: ft.Page):
         super().__init__()

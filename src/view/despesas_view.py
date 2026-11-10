@@ -22,5 +22,4 @@ class DespesasView(ft.View):
             color="#2995d4"
         )
 
-        self.controls = [
-                title]
+        self.controls = [title]

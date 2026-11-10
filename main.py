@@ -6,19 +6,18 @@ from src.view.despesas_view import DespesasView
 
 def main(pg:ft.Page):
 
-    def navegar(componente):
+    def navegacao(componente):
         item_clicado = componente.control.selected_index
         if item_clicado == 0:
             pg.navigate("/categoria")
         elif item_clicado == 1:
             pg.navigate("/despesas")
-        elif item_clicado == 2:
+        elif item_clicado ==2:
             pg.navigate("/login")
-        
     barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.LIST, label="Categoria"),
-                                                    ft.NavigationBarDestination(icon=ft.Icons.FILTER_1, label="Todas as Despesas"), 
-                                                    ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair")],
-                                                    on_change=navegar)
+                                       ft.NavigationBarDestination(icon=ft.Icons.FILTER_1, label="Todas as Despesas"),
+                                       ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair")],
+                                       on_change=navegacao)
 
 
 
