@@ -19,9 +19,6 @@ class CadastroUsuarioView(ft.View):
         title = ft.Text(value="Faça seu Cadastro aqui",
                         size=25,
                         color="#2995d4")
-        title2 = ft.Text(value="👇",
-                                size=25,
-                                color="#2995d4")
 
         self.campo_usuario = ft.TextField(label="Usuário",
                                      border_color="#2995d4",
@@ -41,7 +38,6 @@ class CadastroUsuarioView(ft.View):
 
         
         self.controls = [title,
-                         title2,
                          self.campo_usuario,
                          self.campo_senha,
                          btn_cadastrar,

@@ -19,9 +19,6 @@ class LoginUsuarioView(ft.View):
         title = ft.Text(value="Faça seu LOGIN aqui",
                                 size=25,
                                 color="#2995d4")
-        title2 = ft.Text(value="👇",
-                        size=25,
-                        color="#2995d4")
         
         self.campo_usuario = ft.TextField(label="Usuário",
                                             border_color="#2995d4",
@@ -31,21 +28,31 @@ class LoginUsuarioView(ft.View):
                                            border_color="#2995d4",
                                            border_width=3)
         btn_logar=ft.Button(content="LOGAR",
-                                        width=280,
+                                        width=300,
                                         color="#2995d4",
                                         on_click=self.verificar)
-        btn_cadastrar = ft.Button(content="CADASTRAR",
-                                       width=280,
-                                       color="#2995d4",
-                                       on_click=self.ir_para_cadastrar)
+
+        pergunta = ft.Text("Sua primeira vez aqui?",
+                           color="#a6b0b2")
+
+        btn_cadastrar = ft.GestureDetector(content=ft.Text("Criar uma conta.", color="#2995d4"),
+                                                mouse_cursor=ft.MouseCursor.CLICK,
+                                                on_tap=self.ir_para_cadastrar)
+
+
+
         
-                
+
+        linha_cadastrar=ft.Row(
+             controls=[pergunta,
+                       btn_cadastrar],
+                       alignment="center")
+        
         self.controls = [title,
-                        title2,
                         self.campo_usuario,
                         self.campo_senha,
                         btn_logar,
-                        btn_cadastrar]
+                        linha_cadastrar]
 
     async def verificar(self):
             usuario = self.campo_usuario.value
