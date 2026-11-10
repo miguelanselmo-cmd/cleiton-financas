@@ -23,7 +23,6 @@ def main(pg:ft.Page):
 
     tela_cadastro = CadastroUsuarioView(pg)
     tela_login = LoginUsuarioView(pg)
-    tela_login.navigation_bar = barra_navegacao
     tela_categoria = CategoriaView(pg)
     tela_categoria.navigation_bar = barra_navegacao
     tela_despesas = DespesasView(pg)

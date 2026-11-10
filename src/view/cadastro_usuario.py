@@ -22,17 +22,19 @@ class CadastroUsuarioView(ft.View):
 
         self.campo_usuario = ft.TextField(label="Usuário",
                                      border_color="#2995d4",
-                                     border_width=3)
+                                     border_width=3,
+                                     border_radius=50)
         self.campo_senha = ft.TextField(label="Senha",
                                    password=True, can_reveal_password=True,
                                    border_color="#2995d4",
-                                   border_width=3)
+                                   border_width=3,
+                                   border_radius=50)
         btn_cadastrar=ft.Button(content="CADASTRAR",
-                                width=280,
+                                width=300,
                                 color="#2995d4",
                                 on_click=self.cadastrar)
         btn_voltar = ft.Button(content="VOLTE PARA O LOGIN",
-                               width=280,
+                               width=300,
                                color="#2995d4",
                                on_click=self.ir_para_login)
 
