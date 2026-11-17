@@ -5,7 +5,7 @@ class CadastroUsuarioView(ft.View):
     def __init__(self,pg:ft.Page):
         super().__init__()
 
-
+        self.bgcolor ="#d5dce5"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 

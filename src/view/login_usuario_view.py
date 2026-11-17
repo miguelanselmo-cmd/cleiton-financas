@@ -6,11 +6,12 @@ class LoginUsuarioView(ft.View):
     def __init__(self,pg:ft.Page):
         super().__init__()
 
-
+        self.bgcolor ="#d5dce5"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
         self.route = "/login"
+        
         
         pg.window.width = 800
         pg.window.height = 550
@@ -30,12 +31,12 @@ class LoginUsuarioView(ft.View):
                                            border_width=3,
                                            border_radius=50)
         btn_logar=ft.Button(content="LOGAR",
-                                        width=300,
+                                        width=280,
                                         color="#2995d4",
                                         on_click=self.verificar)
 
         pergunta = ft.Text("Sua primeira vez aqui?",
-                           color="#a6b0b2")
+                           color="#404243")
 
         btn_cadastrar = ft.GestureDetector(content=ft.Text("Criar uma conta.", color="#2995d4"),
                                                 mouse_cursor=ft.MouseCursor.CLICK,

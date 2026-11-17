@@ -7,8 +7,12 @@ class CategoriaView(ft.View):
     def __init__(self, pg: ft.Page):
         super().__init__()
 
+        self.bgcolor ="#d5dce5"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+
+        self.usuario = pg.session.store.get("usuario_logado")
+        
 
         self.route = "/categoria"
 
@@ -36,7 +40,7 @@ class CategoriaView(ft.View):
 
         btn_salvar = ft.Button(
             content="Incluir",
-            on_click=self.adicionar
+            on_click=self.cadastar_categoria
         )
 
         linha_cavar = ft.Row(
@@ -61,80 +65,40 @@ class CategoriaView(ft.View):
         )
 
         
-        self.lista_categorias = ft.Column(
-            controls=[],
-            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-            spacing=8,
-            scroll=ft.ScrollMode.AUTO,
-            height=200
-        )
+        self.lista_categorias = ft.Text(value="Categorias Cadastradas")
+
+        coluna_lista = ft.Column(controls=self.lista_categorias)
+
+        self.atualizar_lista()
 
         self.controls = [
             title,
             container_cadastro,
             sub_frase,
-            self.lista_categorias
-        ]
+            coluna_lista]
 
-    def adicionar(self, e):
+    def cadastar_categoria(self):
         nome_categoria = self.escolher_categoria.value
-        usuario = self.page.session.store.get("usuario_logado")
 
-        if not nome_categoria or nome_categoria.strip() == "":
-            self.page.show_dialog(
-                ft.SnackBar(
-                    content="Preencha o nome da categoria para continuar!",
-                    bgcolor="#dfaccb"
-                )
-            )
-            return
-
-        cod_categoria = Categoria.adicionar(nome_categoria)
-
-        if cod_categoria:
-           
-            novo_item = ft.Container(
-                content=ft.Text(
-                    value=nome_categoria.strip(),
-                    color="#2995d4",
-                    size=16,
-                    weight=ft.FontWeight.W_500
-                ),
-                bgcolor="#d9dceeff",
-                width=400,
-                height=45,
-                border_radius=15,
-                padding=ft.padding.symmetric(horizontal=15, vertical=10),
-                alignment=ft.alignment.center_left
-            )
-
-            
-            self.lista_categorias.controls.append(novo_item)
-
-            self.page.show_dialog(
-                ft.SnackBar(
-                    content="Categoria incluída com sucesso!",
-                    bgcolor="#12a102"
-                )
-            )
+        resultado = Categoria().adicionar(nome_categoria, self.usuario)
+        if resultado:
+            self.page.show_dialog(ft.SnackBar(content="Categoria incluída com sucesso!",
+                                              bgcolor="#12a102"))
             self.escolher_categoria.value = ""
             self.page.update()
         else:
-            self.page.show_dialog(
-                ft.SnackBar(
-                    content="Erro ao cadastrar categoria!",
-                    bgcolor="#a10202"
-                )
-            )
+            self.page.show_dialog(ft.SnackBar(content="Erro ao cadastrar categoria!",
+                                              bgcolor="#a10202"))
+        self.atualizar_lista()
+            
+    def atualizar_lista(self):
+        categorias = Categoria().pegar(self.usuario)
 
-    def ir_para_despesa(self, e):
-        if self.categoria_selecionada is None:
-            self.page.show_dialog(
-                ft.SnackBar(
-                    content="Selecione uma categoria para continuar!",
-                    bgcolor="#dfaccb"
-                )
-            )
-            return
+        for categoria in categorias:
+            nome_categoria = categoria.get("tipo")
+            texto = ft.Text(value=nome_categoria)
+            self.lista_categorias.append(texto)
+        
+            self.page.update()
 
         self.page.navigate("/despesas")
