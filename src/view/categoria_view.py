@@ -7,9 +7,11 @@ class CategoriaView(ft.View):
     def __init__(self, pg: ft.Page):
         super().__init__()
 
+        self.pg = pg
         self.bgcolor ="#d5dce5"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+        self.lista_categorias = []
 
         self.usuario = pg.session.store.get("usuario_logado")
         
@@ -43,6 +45,7 @@ class CategoriaView(ft.View):
             on_click=self.cadastar_categoria
         )
 
+
         linha_cavar = ft.Row(
             controls=[self.escolher_categoria, btn_salvar],
             alignment="center"
@@ -65,11 +68,12 @@ class CategoriaView(ft.View):
         )
 
         
-        self.lista_categorias = ft.Text(value="Categorias Cadastradas")
 
-        coluna_lista = ft.Column(controls=self.lista_categorias)
+        coluna_lista = ft.Column(controls=self.lista_categorias,
+                                 expand=True,
+                                 scroll=ft.ScrollMode.AUTO,
+                                 width=400)
 
-        self.atualizar_lista()
 
         self.controls = [
             title,
@@ -80,15 +84,15 @@ class CategoriaView(ft.View):
     def cadastar_categoria(self):
         nome_categoria = self.escolher_categoria.value
 
-        resultado = Categoria().adicionar(nome_categoria, self.usuario)
+        resultado = Categoria().adicionar(tipo=nome_categoria, login=self.usuario)
         if resultado:
             self.page.show_dialog(ft.SnackBar(content="Categoria incluída com sucesso!",
                                               bgcolor="#12a102"))
-            self.escolher_categoria.value = ""
-            self.page.update()
         else:
             self.page.show_dialog(ft.SnackBar(content="Erro ao cadastrar categoria!",
                                               bgcolor="#a10202"))
+            
+        self.lista_categorias.clear()
         self.atualizar_lista()
             
     def atualizar_lista(self):
@@ -96,9 +100,12 @@ class CategoriaView(ft.View):
 
         for categoria in categorias:
             nome_categoria = categoria.get("tipo")
-            texto = ft.Text(value=nome_categoria)
+            texto = ft.Row(controls=[ft.TextField(value=nome_categoria),
+                                     ft.Button(icon=ft.Icons.DELETE_FOREVER, on_click=self.excluir_lista)])
             self.lista_categorias.append(texto)
         
-            self.page.update()
+            self.pg.update()
 
-        self.page.navigate("/despesas")
+    def excluir_lista(self):
+        lista = self.lista_categorias.value
+        Categoria.excluir(lista,self.usuario)

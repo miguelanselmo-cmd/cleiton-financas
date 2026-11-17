@@ -18,7 +18,8 @@ def main(pg:ft.Page):
     barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.LIST, label="Categoria"),
                                        ft.NavigationBarDestination(icon=ft.Icons.FILTER_1, label="Todas as Despesas"),
                                        ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair")],
-                                       on_change=navegacao)
+                                       on_change=navegacao,
+                                       height=67)
 
     def roteamento(e=None):
         pg.views.clear()
