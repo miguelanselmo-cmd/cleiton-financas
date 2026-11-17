@@ -21,5 +21,9 @@ class PrincipalView(ft.View):
         title = ft.Text(value=f"Sejá Bem-Vindo {dados_usuario}",
                         size=25,
                         color="#2995d4")
+        txt = ft.Text(value="O que você deseja fazer agora?",
+                      size=15,
+                      color="#2995d4")
 
-        self.controls = [title]
+        self.controls = [title,
+                         txt]
