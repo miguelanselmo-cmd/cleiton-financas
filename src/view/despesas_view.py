@@ -1,5 +1,8 @@
 import flet as ft
 from src.model.usuario_model import Usuario
+from src.model.categoria_model import Categoria
+from src.model.despesas_model import Despesa
+from datetime import datetime
 
 
 
@@ -11,6 +14,7 @@ class DespesasView(ft.View):
         self.bgcolor ="#381E38"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+        self.usuario = pg.session.store.get("usuario_logado")
 
         self.route = "/despesas"
 
@@ -24,13 +28,82 @@ class DespesasView(ft.View):
             color="#EDE8E2"
         )
 
-        campo_descricao = ft.TextField(label="Descrição")
-        campo_valor = ft.TextField(label="Valor")
-        campo_data = ft.TextField(label="Data")
-        campo_categoria = ft.Dropdown()
+        self.campo_descricao = ft.TextField(
+            label="Descrição",
+            width=250,
+            color="#EDE8E2",
+            label_style=ft.TextStyle(color="#EDE8E2"),
+            border_color="#EDE8E2",
+            focused_border_color="#B5945B"
+        )
+        self.campo_valor = ft.TextField(
+            label="Valor",
+            width=250,
+            color="#EDE8E2",
+            label_style=ft.TextStyle(color="#EDE8E2"),
+            border_color="#EDE8E2",
+            focused_border_color="#B5945B"
+        )
+        self.campo_data = ft.TextField(
+            label="Data",
+            width=250,
+            color="#EDE8E2",
+            label_style=ft.TextStyle(color="#EDE8E2"),
+            border_color="#EDE8E2",
+            focused_border_color="#B5945B"
+        )
+
+        self.campo_hora = ft.TextField(
+            label="Hora",
+            width=250,
+            color="#EDE8E2",
+            label_style=ft.TextStyle(color="#EDE8E2"),
+            border_color="#EDE8E2",
+            focused_border_color="#B5945B"
+        )
+
+        opcoes_categoria = []
+        categorias = Categoria().pegar(self.usuario)
+        for categoria in categorias:
+            opcao = ft.DropdownOption(key=categoria.get("id_categoria"),text=categoria.get("tipo"))
+            opcoes_categoria.append(opcao)
+
+        self.campo_categoria = ft.Dropdown(options=opcoes_categoria,
+            label="Categoria",
+            width=250,
+            color="#EDE8E2",
+            label_style=ft.TextStyle(color="#EDE8E2"),
+            border_color="#EDE8E2",
+            focused_border_color="#B5945B",
+            bgcolor="#EDE8E2"
+        )
+
+        btn_cadastrar = ft.Button(content="Cadastrar",
+                                  on_click=self.cadastrar_despesa,
+                                  width=200,
+                                  bgcolor="#B5945B",
+                                  color="#381E38")
 
         self.controls = [title,
-                         campo_descricao,
-                         campo_valor,
-                         campo_data,
-                         campo_categoria]
+                         self.campo_descricao,
+                         self.campo_valor,
+                         self.campo_data,
+                         self.campo_hora,
+                         self.campo_categoria,
+                         btn_cadastrar]
+        
+
+    def cadastrar_despesa(self):
+        #pega os valores dos campos
+        descricao = self.campo_descricao.value
+        valor = self.campo_valor.value
+        data = self.campo_data.value
+        hora = self.campo_hora.value
+        id_categoria = self.campo_categoria.value
+        #convertento o texto para data e hora
+        data_convertida = datetime.strptime(data, "%d/%m/%Y").date()
+        hora_convertida = datetime.strptime(hora, "%H:%M")
+
+        #envia para o model para inserir para o banco de dados
+        Despesa().adicionar(self.usuario,id_categoria,data_convertida,hora_convertida,descricao,valor)
+
