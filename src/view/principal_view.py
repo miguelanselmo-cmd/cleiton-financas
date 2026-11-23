@@ -5,7 +5,7 @@ class PrincipalView(ft.View):
     def __init__(self,pg:ft.Page):
         super().__init__()
 
-        self.bgcolor ="#d5dce5"
+        self.bgcolor ="#381E38"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
@@ -20,10 +20,10 @@ class PrincipalView(ft.View):
         
         title = ft.Text(value=f"Sejá Bem-Vindo {dados_usuario}",
                         size=25,
-                        color="#2995d4")
+                        color="#EDE8E2")
         txt = ft.Text(value="O que você deseja fazer agora?",
                       size=15,
-                      color="#2995d4")
+                      color="#B5945B")
 
         self.controls = [title,
                          txt]

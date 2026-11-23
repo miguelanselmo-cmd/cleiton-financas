@@ -6,7 +6,7 @@ class LoginUsuarioView(ft.View):
     def __init__(self,pg:ft.Page):
         super().__init__()
 
-        self.bgcolor ="#d5dce5"
+        self.bgcolor ="#381E38"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
@@ -19,26 +19,33 @@ class LoginUsuarioView(ft.View):
 
         title = ft.Text(value="Faça seu LOGIN aqui",
                                 size=25,
-                                color="#2995d4")
+                                color="#EDE8E2")
         
         self.campo_usuario = ft.TextField(label="Usuário",
-                                            border_color="#2995d4",
+                                            color="#EDE8E2",
+                                            label_style=ft.TextStyle(color="#EDE8E2"),
+                                            border_color="#EDE8E2",
+                                            focused_border_color="#B5945B",
                                             border_width=3,
                                             border_radius=50)
         self.campo_senha = ft.TextField(label="Senha",
                                            password=True, can_reveal_password=True,
-                                           border_color="#2995d4",
+                                           color="#EDE8E2",
+                                           label_style=ft.TextStyle(color="#EDE8E2"),
+                                           border_color="#EDE8E2",
+                                           focused_border_color="#B5945B",
                                            border_width=3,
                                            border_radius=50)
         btn_logar=ft.Button(content="LOGAR",
                                         width=280,
-                                        color="#2995d4",
+                                        bgcolor="#B5945B",
+                                        color="#381E38",
                                         on_click=self.verificar)
 
         pergunta = ft.Text("Sua primeira vez aqui?",
-                           color="#404243")
+                           color="#EDE8E2")
 
-        btn_cadastrar = ft.GestureDetector(content=ft.Text("Criar uma conta.", color="#2995d4"),
+        btn_cadastrar = ft.GestureDetector(content=ft.Text("Criar uma conta.", color="#B5945B"),
                                                 mouse_cursor=ft.MouseCursor.CLICK,
                                                 on_tap=self.ir_para_cadastrar)
 
@@ -82,5 +89,3 @@ class LoginUsuarioView(ft.View):
 
     async def ir_para_categoria(self):
          await self.page.push_route("/categoria")
-
-        

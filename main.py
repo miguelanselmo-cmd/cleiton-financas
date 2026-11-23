@@ -15,11 +15,30 @@ def main(pg:ft.Page):
             pg.navigate("/despesas")
         elif item_clicado ==2:
             pg.navigate("/login")
-    barra_navegacao = ft.NavigationBar(destinations=[ft.NavigationBarDestination(icon=ft.Icons.LIST, label="Categoria"),
-                                       ft.NavigationBarDestination(icon=ft.Icons.FILTER_1, label="Todas as Despesas"),
-                                       ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair")],
-                                       on_change=navegacao,
-                                       height=67)
+    barra_navegacao = ft.NavigationBar(
+        bgcolor="#EDE8E2",
+        indicator_color="#B5945B",
+        destinations=[
+            ft.NavigationBarDestination(
+                icon=ft.Icon(ft.Icons.LIST, color="#381E38"),
+                selected_icon=ft.Icon(ft.Icons.LIST, color="#381E38"),
+                label="Categoria"
+            ),
+            ft.NavigationBarDestination(
+                icon=ft.Icon(ft.Icons.FILTER_1, color="#381E38"),
+                selected_icon=ft.Icon(ft.Icons.FILTER_1, color="#381E38"),
+                label="Todas as Despesas"
+            ),
+            ft.NavigationBarDestination(
+                icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#381E38"),
+                selected_icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#381E38"),
+                label="Sair"
+            )
+        ],
+        label_behavior=ft.NavigationBarLabelBehavior.ALWAYS_SHOW,
+        on_change=navegacao,
+        height=67
+    )
 
     def roteamento(e=None):
         pg.views.clear()

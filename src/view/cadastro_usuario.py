@@ -5,7 +5,7 @@ class CadastroUsuarioView(ft.View):
     def __init__(self,pg:ft.Page):
         super().__init__()
 
-        self.bgcolor ="#d5dce5"
+        self.bgcolor ="#381E38"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
@@ -18,24 +18,32 @@ class CadastroUsuarioView(ft.View):
         
         title = ft.Text(value="Faça seu Cadastro aqui",
                         size=25,
-                        color="#2995d4")
+                        color="#EDE8E2")
 
         self.campo_usuario = ft.TextField(label="Usuário",
-                                     border_color="#2995d4",
+                                     color="#EDE8E2",
+                                     label_style=ft.TextStyle(color="#EDE8E2"),
+                                     border_color="#EDE8E2",
+                                     focused_border_color="#B5945B",
                                      border_width=3,
                                      border_radius=50)
         self.campo_senha = ft.TextField(label="Senha",
                                    password=True, can_reveal_password=True,
-                                   border_color="#2995d4",
+                                   color="#EDE8E2",
+                                   label_style=ft.TextStyle(color="#EDE8E2"),
+                                   border_color="#EDE8E2",
+                                   focused_border_color="#B5945B",
                                    border_width=3,
                                    border_radius=50)
         btn_cadastrar=ft.Button(content="CADASTRAR",
                                 width=300,
-                                color="#2995d4",
+                                bgcolor="#B5945B",
+                                color="#381E38",
                                 on_click=self.cadastrar)
         btn_voltar = ft.Button(content="VOLTE PARA O LOGIN",
                                width=300,
-                               color="#2995d4",
+                               bgcolor="#B5945B",
+                               color="#381E38",
                                on_click=self.ir_para_login)
 
         
@@ -67,6 +75,3 @@ class CadastroUsuarioView(ft.View):
 
     async def ir_para_login(self):
         await self.page.push_route("/login")
-
-        
-        

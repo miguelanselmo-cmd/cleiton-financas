@@ -8,7 +8,7 @@ class CategoriaView(ft.View):
         super().__init__()
 
         self.pg = pg
-        self.bgcolor ="#d5dce5"
+        self.bgcolor ="#381E38"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.lista_categorias = []
@@ -27,21 +27,25 @@ class CategoriaView(ft.View):
         title = ft.Text(
             value="Cadastrar Categoria",
             size=25,
-            color="#2995d4"
+            color="#EDE8E2"
         )
 
         self.escolher_categoria = ft.TextField(
             label="Nome da Categoria",
-            color="#2995d4",
+            color="#381E38",
+            label_style=ft.TextStyle(color="#381E38"),
             height=45,
             width=250,
             border_radius=20,
             border_width=2,
-            border_color="#2995d4"
+            border_color="#381E38",
+            focused_border_color="#B5945B"
         )
 
         btn_salvar = ft.Button(
             content="Incluir",
+            bgcolor="#B5945B",
+            color="#381E38",
             on_click=self.cadastar_categoria
         )
 
@@ -53,7 +57,7 @@ class CategoriaView(ft.View):
 
         container_cadastro = ft.Container(
             content=linha_cavar,
-            bgcolor="#d9dceeff",
+            bgcolor="#EDE8E2",
             height=70,
             width=400,
             border_radius=20,
@@ -64,7 +68,7 @@ class CategoriaView(ft.View):
             value="Categorias Existentes",
             size=18,
             weight=ft.FontWeight.BOLD,
-            color="#2995d4"
+            color="#EDE8E2"
         )
 
         
@@ -80,6 +84,8 @@ class CategoriaView(ft.View):
             container_cadastro,
             sub_frase,
             coluna_lista]
+        
+        self.atualizar_lista()
 
     def cadastar_categoria(self):
         nome_categoria = self.escolher_categoria.value
@@ -96,16 +102,30 @@ class CategoriaView(ft.View):
         self.atualizar_lista()
             
     def atualizar_lista(self):
+        self.lista_categorias.clear()
         categorias = Categoria().pegar(self.usuario)
 
         for categoria in categorias:
             nome_categoria = categoria.get("tipo")
-            texto = ft.Row(controls=[ft.TextField(value=nome_categoria),
-                                     ft.Button(icon=ft.Icons.DELETE_FOREVER, on_click=self.excluir_lista)])
+            texto = ft.Row(controls=[ft.TextField(value=nome_categoria,
+                                                  color="#EDE8E2",
+                                                  border_color="#EDE8E2",
+                                                  focused_border_color="#B5945B"),
+                                     ft.Button(icon=ft.Icons.DELETE_FOREVER,
+                                               bgcolor="#B5945B",
+                                               icon_color="#381E38",
+                                               key=categoria.get("id_categoria"),
+                                               on_click=self.excluir_categoria)])
             self.lista_categorias.append(texto)
         
             self.pg.update()
 
-    def excluir_lista(self):
-        lista = self.lista_categorias.value
-        Categoria.excluir(lista,self.usuario)
+    def excluir_categoria(self, btn_excluir):
+        #pega o id_categoria que esta no botão (KEY)
+        id_categoria =btn_excluir.control.key
+
+        #excluindo a categoria
+        Categoria().excluir(id_categoria)
+
+        #atualiza a lista quando a categoria é apagada
+        self.atualizar_lista()
