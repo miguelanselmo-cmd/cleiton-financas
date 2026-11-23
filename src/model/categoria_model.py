@@ -5,7 +5,7 @@ class Categoria:
         pass
 
     @staticmethod
-    def adicionar(login:str, id_categoria:int) -> int:
+    def adicionar(login:str, tipo:str) -> int:
             conexao, cursor = Conexao().conectar()
             
             if conexao == None:
@@ -17,7 +17,7 @@ class Categoria:
                             INSERT INTO tb_categorias(tipo, login)
                             VALUES (%s, %s);
                             """,
-                            [id_categoria,login])
+                            [tipo,login])
                 id_categoria=cursor.lastrowid
                 conexao.commit()
                 conexao.close()
