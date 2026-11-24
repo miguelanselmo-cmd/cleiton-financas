@@ -19,7 +19,7 @@ class DespesasView(ft.View):
         self.route = "/despesas"
 
         pg.window.width = 800
-        pg.window.height = 550
+        pg.window.height = 600
         pg.title = "Tela de despesas"
 
         title = ft.Text(

@@ -14,7 +14,7 @@ class PrincipalView(ft.View):
         dados_usuario = pg.session.store.get("usuario_logado")
         
         pg.window.width = 800
-        pg.window.height = 550
+        pg.window.height = 600
         pg.title = "Principal"
         
         
