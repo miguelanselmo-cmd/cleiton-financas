@@ -19,7 +19,7 @@ class CategoriaView(ft.View):
         self.route = "/categoria"
 
         pg.window.width = 800
-        pg.window.height = 550
+        pg.window.height = 600
         pg.title = "Tela de categorias"
 
         self.categoria_selecionada = None

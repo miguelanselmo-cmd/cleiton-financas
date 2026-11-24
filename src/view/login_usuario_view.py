@@ -14,7 +14,7 @@ class LoginUsuarioView(ft.View):
         
         
         pg.window.width = 800
-        pg.window.height = 550
+        pg.window.height = 600
         pg.title = "Tela de login"
 
         title = ft.Text(value="Faça seu LOGIN aqui",

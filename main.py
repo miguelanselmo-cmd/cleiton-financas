@@ -4,6 +4,7 @@ from src.view.login_usuario_view import LoginUsuarioView
 from src.view.categoria_view import CategoriaView
 from src.view.despesas_view import DespesasView
 from src.view.principal_view import PrincipalView
+from src.view.visualizar_despesas import VisualizardespesasView
 
 def main(pg:ft.Page):
 
@@ -14,6 +15,8 @@ def main(pg:ft.Page):
         elif item_clicado == 1:
             pg.navigate("/despesas")
         elif item_clicado ==2:
+            pg.navigate("/visualizardespesas")
+        elif item_clicado ==3:
             pg.navigate("/login")
     barra_navegacao = ft.NavigationBar(
         bgcolor="#EDE8E2",
@@ -27,7 +30,12 @@ def main(pg:ft.Page):
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.FILTER_1, color="#381E38"),
                 selected_icon=ft.Icon(ft.Icons.FILTER_1, color="#381E38"),
-                label="Todas as Despesas"
+                label="Despesas"
+            ),
+            ft.NavigationBarDestination(
+                icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#381E38"),
+                selected_icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#381E38"),
+                label="Visualizar Despesas"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#381E38"),
@@ -64,6 +72,11 @@ def main(pg:ft.Page):
             tela_principal = PrincipalView(pg)
             tela_principal.navigation_bar = barra_navegacao
             pg.views.append(tela_principal)
+
+        elif pg.route =="/visualizardespesas":
+            tela_visualizar_despesas = VisualizardespesasView(pg)
+            tela_visualizar_despesas.navigation_bar = barra_navegacao
+            pg.views.append(tela_visualizar_despesas)
 
         pg.update()
 
