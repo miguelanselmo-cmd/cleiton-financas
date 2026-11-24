@@ -18,7 +18,7 @@ class VisualizardespesasView(ft.View):
 
         self.route = "/visualizardespesas"
 
-        pg.window.width = 800
+        pg.window.width = 1200
         pg.window.height = 600
         pg.title = "Tela de despesas"
 
@@ -27,7 +27,7 @@ class VisualizardespesasView(ft.View):
             size=25,
             color="#EDE8E2")
         
-        lista_despesas = []
+        self.lista_despesas = []
 
         #pegar as despesas usando o model
         #percorrer as despesas e criar a lista despesas
@@ -43,8 +43,8 @@ class VisualizardespesasView(ft.View):
                                     ft.DataColumn(label="HORA"),
                                     ft.DataColumn(label="DESCRIÇÃO"),
                                     ft.DataColumn(label="VALOR")],
-                                    rows=lista_despesas)
-        self.atualizar_lista_despesas
+                                    rows=self.lista_despesas)
+        self.atualizar_lista_despesas()
 
         self.controls = [title,
                          tabela_despesas]
@@ -53,12 +53,14 @@ class VisualizardespesasView(ft.View):
     def atualizar_lista_despesas(self):
         despesas = Despesa().pegar(self.usuario)
         for despesa in despesas:
-            linha = ft.DataRow(cells=[ft.DataCell(ft.Text(despesa.get("id_despesa"))),
-                                      ft.DataCell(ft.Text(despesa.get("id_categoria"))),
-                                      ft.DataCell(ft.Text(despesa.get("login"))),
-                                      ft.DataCell(ft.Text(despesa.get("data"))),
-                                      ft.DataCell(ft.Text(despesa.get("hora"))),
-                                      ft.DataCell(ft.Text(despesa.get("descricao"))),
-                                      ft.DataCell(ft.Text(despesa.get("valor"))),])
+            linha = ft.DataRow(cells=[ft.DataCell(ft.Text(str(despesa.get("id_despesa")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.Text(str(despesa.get("id_categoria")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.Text(str(despesa.get("login")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.Text(str(despesa.get("data")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.Text(str(despesa.get("hora")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.Text(str(despesa.get("descricao")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.Text(str(despesa.get("valor")),color="#EDE8E2", weight=ft.FontWeight.W_400)),])
             
-            self.atualizar_lista_despesas.append(linha)
+            self.lista_despesas.append(linha)
+        self.pg.update()
+        
