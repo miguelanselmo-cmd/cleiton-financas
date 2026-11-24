@@ -56,18 +56,7 @@ class Despesa:
 
         try:
             cursor.execute("""
-                            SELECT
-                                tb_despesas.id_despesa,
-                                tb_despesas.id_categoria,
-                                tb_categorias.tipo AS tipo,
-                                COALESCE(tb_despesas.login, tb_categorias.login) AS login,
-                                DATE_FORMAT(tb_despesas.data, '%d/%m/%Y') AS data,
-                                tb_despesas.hora,
-                                tb_despesas.descricao,
-                                tb_despesas.valor
-                                FROM tb_despesas
-                                INNER JOIN tb_categorias
-                                ON tb_categorias.id_categoria = tb_despesas.id_categoria;
+                            SELECT * FROM tb_despesas
                             WHERE login = %s;
                             """,
                             [login])
