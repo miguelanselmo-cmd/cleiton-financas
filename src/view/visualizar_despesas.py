@@ -42,7 +42,8 @@ class VisualizardespesasView(ft.View):
                                     ft.DataColumn(label="DATA"),
                                     ft.DataColumn(label="HORA"),
                                     ft.DataColumn(label="DESCRIÇÃO"),
-                                    ft.DataColumn(label="VALOR")],
+                                    ft.DataColumn(label="VALOR"),
+                                    ft.DataColumn(label="RETIRAR DESPESA")],
                                     rows=self.lista_despesas)
         self.atualizar_lista_despesas()
 
@@ -51,6 +52,7 @@ class VisualizardespesasView(ft.View):
 
 
     def atualizar_lista_despesas(self):
+        self.lista_despesas.clear()
         despesas = Despesa().pegar(self.usuario)
         for despesa in despesas:
             linha = ft.DataRow(cells=[ft.DataCell(ft.Text(str(despesa.get("id_despesa")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
@@ -59,8 +61,15 @@ class VisualizardespesasView(ft.View):
                                       ft.DataCell(ft.Text(str(despesa.get("data")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
                                       ft.DataCell(ft.Text(str(despesa.get("hora")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
                                       ft.DataCell(ft.Text(str(despesa.get("descricao")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
-                                      ft.DataCell(ft.Text(str(despesa.get("valor")),color="#EDE8E2", weight=ft.FontWeight.W_400)),])
+                                      ft.DataCell(ft.Text(str(despesa.get("valor")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.IconButton(icon=ft.Icons.DELETE,
+                                                                key=despesa.get("id_despesa"),
+                                                                on_click=self.excluir_despesa))])
             
             self.lista_despesas.append(linha)
         self.pg.update()
-        
+
+    def excluir_despesa(self, botao):
+        id_despesa = botao.control.key
+        Despesa().excluir(id_despesa)
+        self.atualizar_lista_despesas()
