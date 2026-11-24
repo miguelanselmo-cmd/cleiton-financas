@@ -12,7 +12,7 @@ class CadastroUsuarioView(ft.View):
         self.route= "/cadastro"
         
         pg.window.width = 800
-        pg.window.height = 600
+        pg.window.height = 550
         pg.title = "Cadastro do Usuário"
         
         
