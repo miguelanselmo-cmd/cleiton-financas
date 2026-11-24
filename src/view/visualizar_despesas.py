@@ -54,7 +54,7 @@ class VisualizardespesasView(ft.View):
         despesas = Despesa().pegar(self.usuario)
         for despesa in despesas:
             linha = ft.DataRow(cells=[ft.DataCell(ft.Text(str(despesa.get("id_despesa")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
-                                      ft.DataCell(ft.Text(str(despesa.get("id_categoria")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
+                                      ft.DataCell(ft.Text(str(despesa.get("tipo")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
                                       ft.DataCell(ft.Text(str(despesa.get("login")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
                                       ft.DataCell(ft.Text(str(despesa.get("data")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
                                       ft.DataCell(ft.Text(str(despesa.get("hora")),color="#EDE8E2", weight=ft.FontWeight.W_400)),
